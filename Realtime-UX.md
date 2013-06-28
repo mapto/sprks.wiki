@@ -6,7 +6,7 @@ Assuming that the game starts on 6th Jan 2014 (first Monday of 2014), by default
 ## Considerations
 While some thought was given to the use of WebSockets to allow real time computation on the server, it was ultimately decided that the limited complexity of the computations and the absence of any real-life real-time factor/requirement eliminated this need.
 
-# Turn (Sync Point)
+## Turn (Sync Point)
 This is an opportunity for the client to update any changed policies they may have, their current progressed date, and for the server to recompute (if required) the scores, risks, and costs etc. There are typically two types of sync points:
 * Monthly Syncs occur at the end of the month, and simulate an organization's monthly reviews of policies. At the end of every month in the game, the user is obliged to review their policy, events that occurred during the month, and their current statistics (risk metrics and scores). In essence, this guarantees a minimum frequency which a sync occurs.
 * Pause Syncs occur whenever the user pauses the game to review his policies during a standard monthly cycle. If nothing is changed, the actual sync will not occur as no additional computation is required on the server side.
