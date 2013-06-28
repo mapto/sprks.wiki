@@ -24,6 +24,7 @@ Whilst at the time of writing, there's only one risk factor involved in the simu
 4th Jan | | | 5 computers infected. £400 required to remove virus.
 5th Jan | | | 2 computers infected by USB key. £300 required to remove virus.
 6th Jan | | | | Man spotted tailgating. Senior management orders review.
+7th-31st | ... | ... | ... | ...
 
 This method allows a maximum of 31 days in the calendar (since at the end of the month, the client has to complete a sync to continue). It also allows an unrestricted number of risk dimensions (types), potentially a substantial amount more than the 4 risks in the example above. Each risk type can have an unrestricted number events happening per day, though this may be restricted on the server side.
 
