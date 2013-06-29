@@ -6,9 +6,8 @@ Public/Private denotes whether the client has to be logged in (authorized) to ma
 
 ## User Accounts
 
-### Login
-### POST /api/user/login
-Public
+### POST /api/user/login (Public)
+Logs in user (by setting session data).
 #### Request
 ##### Sample
 ```javascript
@@ -27,9 +26,8 @@ Empty array denotes success. Upon success, server sets session data (which depen
 }
 ```
 
-### Registration
-### POST /api/user/register
-Public
+### POST /api/user/register (Public)
+Registers user, inserting details into database.
 #### Request
 The implementation of verifying that two password entries match is performed on the client side (javascript).
 ##### Sample
