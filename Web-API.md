@@ -6,7 +6,7 @@ POST /register
 
 #### Request
 The implementation of verifying that two password entries match is performed on the client side (javascript).
-__Sample__
+##### Sample
 ```javascript
 {
   'username': 'user1',
@@ -17,7 +17,7 @@ __Sample__
 
 #### Response
 Empty array denotes success.
-__Sample__
+##### Sample
 ```javascript
 {
   'errors': ['Error1', 'Error2']
