@@ -1,8 +1,9 @@
 Project SPRKS is an exploratory simulation game featuring the real-life complexities of corporate information security. It is being developed by [UCL Information Security Research Group](http://sec.cs.ucl.ac.uk/) and is supported by [Intel](http://www.intel.com/) and [IBM](http://www.ibm.com/). Code is released under the [MIT License](http://opensource.org/licenses/MIT).
 
 ## Specification
+* [Web API](wiki/Web-API)
 * [Database Schema](https://github.com/mapto/sprks/blob/master/static/sql/schema.sql)
-* __Web API__
+* __Gameplay__
   * [Realtime UX](wiki/Realtime-UX)
 * __Simulator__
   * [Security Risk and Cost](wiki/Risk-and-Cost)
