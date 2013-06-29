@@ -1,0 +1,26 @@
+A security policy results both in security risks and security costs.
+
+## Risks
+The organisation is exposed to a generic list of risks. Each specific policy predetermines certain probability of each risk to occur.
+
+Currently planned risks are:
+* guessing/breaking credentials/password
+* stealing credentials/password
+* circumvention of authentication mechnanism (i.e. interception of data)
+
+Risks have possible impact. This is a range of possible costs of the risk occurring.
+
+The current cost of risk is its expected value, which is probability x impact. This is currently not calculated by the system.
+
+## Cost
+The combination of policies has a cost.
+
+This cost has three components
+* direct costs - How much does it cost to implement the policy? This is a specific value for each policy feature. Typically password policies don't have a cost of implementation, as they are only a matter of changing system configuration.
+* maintenance cost - How much to maintain the policy? The only feature of the password policy is salaries of manned staff in case password recovery is not automated.
+* indirect costs
+ * productivity cost - this is calculated according to a clear formula (see related studies in Dropbox)
+ * compliance cost - this is similar to productivity cost, but less clear. That's why it might be also estimated by a machine learning algorithm.
+
+## Incidents
+Incidents are sample cases of occurring risks. (see the corresponding [data in the repository](https://github.com/mapto/sprks/tree/master/static/incidents))
