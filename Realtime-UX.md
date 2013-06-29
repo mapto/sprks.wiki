@@ -6,7 +6,7 @@ Assuming that the game starts on 6th Jan 2014 (first Monday of 2014), by default
 ## Considerations
 While some thought was given to the use of WebSockets to allow real time computation on the server, it was ultimately decided that the limited complexity of the computations and the absence of any real-life real-time factor/requirement eliminated this need.
 
-## Turn (Sync Point)
+## Sync Point (controllers.chronos)
 This is an opportunity for the client to update any changed policies they may have, their current progressed date, and for the server to recompute (if required) the scores, risks, and costs etc. There are typically two types of sync points:
 * Monthly Syncs occur at the end of the month, and simulate an organization's monthly reviews of policies. At the end of every month in the game, the user is obliged to review their policy, events that occurred during the month, and their current statistics (risk metrics and scores). In essence, this guarantees a minimum frequency which a sync occurs.
 * Pause Syncs occur whenever the user pauses the game to review his policies during a standard monthly cycle. If nothing is changed, the actual sync will not occur as no additional computation is required on the server side.
@@ -45,7 +45,7 @@ The method of storage of an incident is outside the scope of this specification,
 
 The purpose of the max_cost and min_cost is to provide some variability in the costs that can arise from events. The controller will calculate a value within this range e.g. if min_cost was £5m and max_cost was £10m, then the final cost (at computation time) could be £7m, the building requiring £7m to be rebuilt (for this event). While the users are not expected to learn anything relevant to our end-goal from this variability, it provides a more realistic aspect within the game, modeling the fact that similar real life events may not always have the same monetary cost/impact (e.g. the losses due to different fires will not incur the same losses).
 
-## Sync Timeline 
+## Sync Timeline (models.journal)
 This process first involves a single request noting the current date that the client has progressed to, the costs that should have been incurred since the last sync point. This will be matched to a particular point in the server journal, so the server can identify which days have elapsed and can be committed permanently to the history timeline.
 
 User ID | Date | Incident ID | Cost
@@ -69,7 +69,7 @@ To allow the client to just synchronize the timeline (without generating the cal
 }
 ```
 
-## Calendar (Prophecy) Generation
+## Calendar (Prophecy) Generation (models.prophet)
 The client's policies configuration are kept in sync with the server by a different mechanism, triggered whenever he changes its settings. Hence to compute the dates, the server only needs to fetch the most recent policy configuration for the user from the database to compute the upcoming calendar.
 
 Although this area of the internals are yet to be finalized, the current model for calendar generation is as follows:
