@@ -2,8 +2,10 @@ Project SPRKS is an exploratory simulation game featuring the real-life complexi
 
 ## Specification
 * [Database Schema](https://github.com/mapto/sprks/blob/master/static/sql/schema.sql)
-* [Realtime UX](wiki/Realtime-UX)
-* [Security Risk and Cost](wiki/Risk-and-Cost)
+* __Web API__
+  * [Realtime UX](wiki/Realtime-UX)
+* __Simulator__
+  * [Security Risk and Cost](wiki/Risk-and-Cost)
 
 ## User Guide
 * [Setup](wiki/Setup)
