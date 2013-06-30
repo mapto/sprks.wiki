@@ -8,6 +8,9 @@ Currently planned risks are:
 * stealing credentials/password
 * circumvention of authentication mechnanism (i.e. interception of data)
 
+Each of these is defined by incidents in (https://github.com/mapto/sprks/tree/master/static/incidents)
+From the incident description derive generalized training sets: (https://github.com/mapto/sprks/tree/master/static/data)
+
 Risks have possible impact. This is a range of possible costs of the risk occurring.
 
 The current cost of risk is its expected value, which is probability x impact. This is currently not calculated by the system.
