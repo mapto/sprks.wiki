@@ -7,6 +7,7 @@ Project SPRKS is an exploratory simulation game featuring the real-life complexi
   * [Realtime UX](wiki/Realtime-UX)
 * __Simulator__
   * [Security Risk and Cost](wiki/Risk-and-Cost)
+  * [Company Model](wiki/Company-Model)
 
 ## User Guide
 * [Setup](wiki/Setup)
