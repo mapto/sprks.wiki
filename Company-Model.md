@@ -4,3 +4,4 @@ Currently there is a document (Dropobox->Specification->Global Sparks Profile.do
 * Company size
 * Distribution of workforce and locations where they log in (relevant for risk).
 * Systems - Each system has its own password policy. Can be modelled as a dictionary of password policies. Each policy will have different parametrisation and training data, according to its use.
+* Support Staff
