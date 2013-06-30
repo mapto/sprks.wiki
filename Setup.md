@@ -8,7 +8,7 @@
   * Any servers under the same family (such as MariaDB) should also work.
 
 ## Python Packages
-Same architecture as installed python version (x32/x64)
+Same architecture as installed python version (x32/x64) is required. For Windows users, many binaries are available [here](http://www.lfd.uci.edu/~gohlke/pythonlibs/).
 * web.py
   * See integration instructions [here](http://webpy.org/install) if not using default CherryPy server.
 * Mysql-python
