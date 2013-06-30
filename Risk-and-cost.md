@@ -8,10 +8,12 @@ Currently planned risks are:
 * stealing credentials/password
 * circumvention of authentication mechnanism (i.e. interception of data)
 
-Each of these is defined by incidents in (https://github.com/mapto/sprks/tree/master/static/incidents)
+Each of these is defined by incidents in (https://github.com/mapto/sprks/tree/master/static/incidents).
 From the incident description derive generalized training sets: (https://github.com/mapto/sprks/tree/master/static/data)
+The machine learning algorithm (currently Support Vector Classifier (http://scikit-learn.org/stable/modules/svm.html)) interpolates the training set to a model. Notice: when different incidents suggest conflicting values for a certain datapoint from the training set, SVC collapses them into an average value.
+For each risk the model suggests closest incident (class from training dataset). The system compares them and returns the largest of these. In future will return all of them.
 
-Risks have possible impact. This is a range of possible costs of the risk occurring.
+Risks also have possible impact. This is a range of possible costs of the risk occurring.
 
 The current cost of risk is its expected value, which is probability x impact. This is currently not calculated by the system.
 
