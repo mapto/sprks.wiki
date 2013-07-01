@@ -8,4 +8,15 @@ So far we have the following bits from a story world:
 Our current main way to convey the storyworld to users is text. We are planning for skin/theme illustrations plus minimal animations. However, the text still needs to be nice for the user to read. Sound would also be nice.
 
 ###Timeline
-Oddly enough the timeline is a factor here as well. it is the one to drive the personalisation of the game to the user. One key task is to introduce new elements in an appropriate time moment.
+Oddly enough the timeline is a factor here as well. it is the one to drive the personalisation of the game to the user. One key task is to introduce new elements in an appropriate time moment. This in fact is the story being told during the game.
+
+Time starts when user registers. When connection is lost, time stops, but resumes on login.
+Each of the first weeks of the game the following should happen (sort of tutorial):
+0   - Intro
+0.5 - stories/users
+1   - policy button
+1.5 - score window
+2   - graph
+2.5 - time controls
+3   - score button
+5   - profile button
