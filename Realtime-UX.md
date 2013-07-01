@@ -29,21 +29,33 @@ Whilst at the time of writing, there's only one risk factor involved in the simu
 This method allows a maximum of 31 days in the calendar (since at the end of the month, the client has to complete a sync to continue). It also allows an unrestricted number of risk dimensions (types), potentially a substantial amount more than the 4 risks in the example above. Each risk type can have an unrestricted number events happening per day, though this may be restricted on the server side.
 
 ## Incidents
-An incident is defined as a possible event that can occur. This is statically defined, since it contains textual context that cannot be generated/randomized by the server. In the context of this specification, an instance of an incident (an occurrence for a user) is called an event. At the start of the game, a list of all possible incidents will be loaded to the client side. Whenever new calendar is loaded, only the IDs of the incidents need to be noted, along with any variable/randomization factor.
+see also [Events](wiki/Events)
 
-The method of storage of an incident is outside the scope of this specification, but it's attribute definition is as follows:
+An incident is an event that is not driven by the user. Incident events have a statically defined component that contains textual context that cannot be generated/randomized by the server. In the context of this specification, an instance of an incident (an occurrence for a user) is called an _event_. For convenience in this text with _incidents_ will be referred the static description of the event. At the start of the game, a list of all possible incidents will be loaded to the client side. Whenever new calendar is loaded, only the IDs of the incidents need to be noted, along with any variable/randomization factor.
+
+The method of storage of an incident is exemplified by two incidents (check demonstrator-1july branch):
+* [static/incidents/infrequent_use.json](https://github.com/mapto/sprks/blob/master/static/incidents/infrequent_use.json)
+* [static/incidents/eternal.json](https://github.com/mapto/sprks/blob/demonstrator-1july/static/incidents/eternal.json)
+
+It's attribute definition is (roughly) as follows:
 * id
   * This is primarily to identify the incident so it can be referenced when making the AJAX call to fetch new events. 
-* desc
-  * This is a textual description of the event, e.g. 'The building burnt down.' 
-* max_cost
-  * This is the maximum cost that can be incurred. 
-* min_cost
-  * This is the minimum cost that can be incurred.  
-* risk_type
+* name (description)
+  * This is a textual description of the event, e.g. the_building_burnt_down 
+* cost
+  * This is the cost that can be incurred.
+  * it can return either a number (constant) or a compound object a distribution function for possible costs (e.g. normal, described by mean and deviation; and flat, described by min/max).
+* type (risk type)
   * This is the associated risk type which caused the event. This could potentially change in the future, to take into account multiple risk factors. However this currently involves just one risk, e.g. 'risk of fire'.
+* other content (see definition in links above)
 
-The purpose of the max_cost and min_cost is to provide some variability in the costs that can arise from events. The controller will calculate a value within this range e.g. if min_cost was £5m and max_cost was £10m, then the final cost (at computation time) could be £7m, the building requiring £7m to be rebuilt (for this event). While the users are not expected to learn anything relevant to our end-goal from this variability, it provides a more realistic aspect within the game, modeling the fact that similar real life events may not always have the same monetary cost/impact (e.g. the losses due to different fires will not incur the same losses).
+The purpose of the cost distribution function is to provide some variability in the costs that can arise from events. The controller will calculate a value within this range e.g. if min_cost was £5m and max_cost was £10m, then the final cost (at computation time) could be £7m, the building requiring £7m to be rebuilt (for this event). Variation is a topic of research for all of the following:
+
+* game studies (http://www.citeulike.org/user/mapto/article/7043187)
+* usability (http://www.citeulike.org/user/mapto/article/7529810)
+* educational studies (http://www.citeulike.org/user/mapto/article/8067991, http://www.citeulike.org/user/mapto/article/7756882, http://www.citeulike.org/user/mapto/article/7529827)
+
+It provides a more realistic aspect within the game, modeling the fact that similar real life events may not always have the same monetary cost/impact (e.g. the losses due to different fires will not incur the same losses).
 
 ## Sync Timeline (models.journal)
 This process first involves a single request noting the current date that the client has progressed to, the costs that should have been incurred since the last sync point. This will be matched to a particular point in the server journal, so the server can identify which days have elapsed and can be committed permanently to the history timeline.
