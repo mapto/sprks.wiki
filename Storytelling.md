@@ -12,11 +12,11 @@ Oddly enough the timeline is a factor here as well. it is the one to drive the p
 
 Time starts when user registers. When connection is lost, time stops, but resumes on login.
 Each of the first weeks of the game the following should happen (sort of tutorial):
-0   - Intro
-0.5 - stories/users
-1   - policy button
-1.5 - score window
-2   - graph
-2.5 - time controls
-3   - score button
-5   - profile button
+* 0   - Intro
+* 0.5 - stories/users
+* 1   - policy button
+* 1.5 - score window
+* 2   - graph
+* 2.5 - time controls
+* 3   - score button
+* 5   - profile button
