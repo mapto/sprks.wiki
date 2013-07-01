@@ -11,7 +11,7 @@ Currently two types of events will be modelled:
   * user-initiated - interventions, e.g. staff awareness campaign, security video tutorials, one-day conference. These will also be specified statically and used as "boosters".
 
 ### Events as Modifiers
-Currently we will use a simple model of events. Each event will be applied on a [risk/cost combination](wiki/Risk-and-Cost) and will change them. Compare this to modifier cards as they are used in Munchkin (e.g. http://dicegamers.com/files/munchkin_cards.jpg) when each card increases or decreases player properties (level, strength, etc)
+Currently we will use a simple model of events. Each event will be applied on a [risk/cost combination](https://github.com/mapto/sprks/wiki/Risk-and-Cost) and will change them. Compare this to modifier cards as they are used in Munchkin (e.g. http://dicegamers.com/files/munchkin_cards.jpg) when each card increases or decreases player properties (level, strength, etc)
 
 Could be implemented by adding a filter/[decorate](http://en.wikipedia.org/wiki/Decorator_pattern) to the simulation. The way it should work should be that it takes the estimated values and adjusts them according to the event.
 
