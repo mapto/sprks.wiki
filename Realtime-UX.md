@@ -67,7 +67,7 @@ User ID | Date | Incident ID | Cost
 1 | 2014-02-06 | 5 | 3000 
 1 | 2014-02-08 | 4 | 400
 
-In this example of the journal table, the client may send a JSON string as in the sample request below. The server then looks for all the dates up to but not including the date specified. While the events in the database are assumed to occur in the middle of the day, dates always specify 00:00h when it refers to a moment in time.
+In this example of the journal table, the client may send a JSON string as in the sample request below. The server then looks for all the dates _up to but not including_ the date specified. While the events in the database are assumed to occur in the middle of the day, dates always specify 00:00h when it refers to a moment in time.
 
 In the example here, the server will select the first two rows, and derive an expected cost of 5000 + 3000 = 8000. This is then compared with what the client has sent, to verify data integrity. Where discrepancies occur, the computed recent_costs is ignored, and all values on the server journal take precedence. Such rows are then 'made permanent', either by modifying a flag or moving to separate table. The remaining rows are deleted.
 
