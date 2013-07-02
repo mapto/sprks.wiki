@@ -1,8 +1,8 @@
 This page specifies the interface which is used to make AJAX calls during normal operation of the website. All communications are, or currently being migrated to valid JSON.
 
-The current implementation is not stateless (uses server-side sessions, tracked with session cookie), and is therefore not REST-compliant. However, where possible, it's been designed to be future-proof for this possibility.
+The current implementation is REST-compliant, but also supports sessions.
 
-Public/Private denotes whether the client has to be logged in (authorized) to make use of API. Currently, the client requires a session cookie with HTTP header to determine such authorization.
+Public/Private denotes whether the client has to be logged in (authorized) to make use of API.
 
 ## User Accounts
 
