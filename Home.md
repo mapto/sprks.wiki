@@ -2,7 +2,7 @@ Project SPRKS is an exploratory simulation game featuring the real-life complexi
 
 ## Specification
 * [Web API](wiki/Web-API)
-* [Database Schema](https://github.com/mapto/sprks/blob/master/static/sql/schema.sql)
+* [Database Schema](https://github.com/mapto/sprks/blob/master/config/schema.sql)
 * __Gameplay__
   * [Realtime UX](wiki/Realtime-UX)
   * [Storytelling](wiki/Storytelling)
