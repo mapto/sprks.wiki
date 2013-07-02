@@ -1,5 +1,5 @@
 ## Background
-The project was originally designed to use its custom web-based interface for users to interact with the system. However, the focal point of the project was the backend of the system, and in order to potentially allow other interfaces to this backend, it was decided that the communications between the server and client be standardized.
+The system was designed to use a custom web-based user interface, but a REST API has also been implemented to provide separation of concerns and the potential for other forms of interaction (such as apps) in the future.
 
 This page specifies the interface which is used to make AJAX calls during normal operation of the website. All communications are, or currently being migrated to valid JSON.
 
