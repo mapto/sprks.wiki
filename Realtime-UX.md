@@ -12,6 +12,7 @@ This is an opportunity for the client to update any changed policies they may ha
 * Pause Syncs occur whenever the user pauses the game to review his policies during a standard monthly cycle. If nothing is changed, the actual sync will not occur as no additional computation is required on the server side.
 
 The actual sync point has two parts, comprising of synchronizing the timeline, and deriving a new calendar for the client and placing in the journal. While the latter must require the former, the converse is not true, and it is possible for a user to 'save' the game by just synchronizing the timeline, such as when he logs off.
+![sequence diagram for server timeline](https://raw.github.com/mapto/sprks/master/docs/server-timeline.jpg)
 
 ## Calendar
 Whilst at the time of writing, there's only one risk factor involved in the simulation (risk of cracked password), this method allows the calendar to store events based on multiple risk dimensions. A sample data set (computed by server based on calculated risks) would therefore be as follows:
