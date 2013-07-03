@@ -26,6 +26,7 @@ Synchronizes the following data:
 #### Response
 
 ##### Sample
+
 ```javascript
 { 
   'date': 'YYYY-MM-DD' 
@@ -69,3 +70,4 @@ Synchronizes the following data:
     } 
   ] 
 }
+```
