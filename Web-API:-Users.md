@@ -1,6 +1,6 @@
 ## Accounts
 
-### POST /api/user/account (Public)
+### POST /api/user/account
 Sets the user_id session data to mark the client as logged in
 
 It's only of use to the browser interface, since REST architectures are, by their nature, stateless, and do not require session keeping.
@@ -52,7 +52,7 @@ While there would normally only be one message returned, the client should accou
 
 ## Passwords
 
-### PUT /api/user/password/{User ID}
+### PUT /api/user/password/{User ID} (Public - uses one-off token)
 Changes the password for user with the specified ID.
 
 #### Request
@@ -80,7 +80,7 @@ While there would normally only be one message returned, the client should accou
 }
 ```
 
-### POST /api/user/password/{User ID}
+### POST /api/user/password/{User ID} (Public)
 Generates a password recovery request for specified user ID.
 
 This method generates a random token, which is stored in the database and emailed to the specified user. This token can then be used later to change the user's password without standard authorization.
