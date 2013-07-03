@@ -21,6 +21,7 @@ Synchronizes the following data:
     }
   ]
 }
+```
 
 #### Response
 
