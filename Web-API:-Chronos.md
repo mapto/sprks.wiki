@@ -5,6 +5,7 @@ Synchronizes the following data:
 * Scores (risks, rankings)
 * Future prediction
 
+Chronos is the main game engine which governs gameplay-related communications between the server and the client.
 #### Request
 
 ##### Sample
