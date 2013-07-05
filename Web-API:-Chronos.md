@@ -14,11 +14,10 @@ Chronos is the main game engine which governs gameplay-related communications be
 {
   'date': 'YYYY-MM-DD',
   'newCosts': 10000,
-  'predict': false,
+  'prophesize': false,
   'policy': [
     {
       'plen': 1
-      'p'
     }
   ]
 }
