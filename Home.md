@@ -6,7 +6,7 @@ Project SPRKS is an exploratory simulation game featuring the real-life complexi
   * [Chronos](wiki/Web-API:-Chronos)
 * [Database Schema](https://github.com/mapto/sprks/blob/master/config/schema.sql)
 * __Architecture__
-  * [Realtime UX](wiki/Realtime-UX)
+  * [Sync Mechanism (aka Chronos](wiki/Realtime-UX)
   * [Storytelling](wiki/Storytelling)
 * __Simulator__
   * [Security Risk and Cost](wiki/Risk-and-Cost)
