@@ -1,4 +1,4 @@
-### POST /api/chronos/time
+### POST /api/chronos/sync
 Synchronizes the following data:
 * Passed time
 * Scores (risks, rankings)
