@@ -30,44 +30,44 @@ Chronos is the main game engine which governs gameplay-related communications be
 ```javascript
 { 
   'date': 'YYYY-MM-DD' 
-  'history': [ 
-    { 
-      'date': '2014-01-20', 
-      'events': [ 
-        { 
-        'incdt_id': 5, 
-        'cost': 2000 
-        }
-      ] 
-    }, 
-    { 
-      'date': '2014-01-21', 
-      events: [] 
-    } 
-  ], 
-  'prophecy': [ 
-    { 
-      'date': '2014-02-05', 
-       events: [ 
-        { 
-          'incdt_id': 1, 
-          'cost': 7000000 
-        }, 
-        { 
-          'incdt_id': 4, 
-          'cost' 5000 
-        }
-      ] 
-    },
-    { 
-      'date': '2014-02-07', 
+  'history': [
+    {
+      'date': '2014-01-20',
       'events': [
-        { 
-          'incdt_id': 8, 
-          'cost' 1000 
+        {
+        'incdt_id': 5,
+        'cost': 2000
         }
-      ] 
-    } 
-  ] 
+      ]
+    },
+    {
+      'date': '2014-01-21',
+      events: []
+    }
+  ],
+  'prophecy': [
+    {
+      'date': '2014-02-05',
+       events: [
+        {
+          'incdt_id': 1,
+          'cost': 7000000
+        },
+        {
+          'incdt_id': 4,
+          'cost' 5000
+        }
+      ]
+    },
+    {
+      'date': '2014-02-07',
+      'events': [
+        {
+          'incdt_id': 8,
+          'cost' 1000
+        }
+      ]
+    }
+  ]
 }
 ```
