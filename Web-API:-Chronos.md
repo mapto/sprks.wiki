@@ -1,6 +1,5 @@
-### POST /api/chronos/sync
+### POST /api/chronos/time
 Synchronizes the following data:
-* New policy information
 * Passed time
 * Scores (risks, rankings)
 * Future prediction
@@ -15,11 +14,6 @@ Chronos is the main game engine which governs gameplay-related communications be
   'date': 'YYYY-MM-DD',
   'newCosts': 10000,
   'prophesize': false,
-  'policy': [
-    {
-      'plen': 1
-    }
-  ]
 }
 ```
 
