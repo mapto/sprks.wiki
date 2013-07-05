@@ -3,6 +3,7 @@ Synchronizes the following data:
 * Passed time
 * Scores (risks, rankings)
 * Future prediction
+* Policy changes (on monthly syncs only)
 
 Chronos is the main game engine which governs gameplay-related communications between the server and the client.
 #### Request
