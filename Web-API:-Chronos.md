@@ -10,6 +10,7 @@ Synchronizes the following data:
   * Prophesies
 
 Chronos is the mechanism which governs gameplay-related communications between the server and the client. While its primary responsibility is to keep the client and server in sync, because all user inputs (interventions and policy changes) will result in new prophesy, such related communications will also piggyback on the same communication channel/API. See the [spec](wiki/Chronos) for details.
+
 #### Request
 
 ##### Sample
