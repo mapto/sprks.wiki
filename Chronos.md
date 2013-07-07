@@ -1,21 +1,34 @@
 ## Introduction
-In contrast to the traditional model of a turn-based model, this specification outlines a method to simulate real time incidents and events. The concept of a turn will remain in the form of an opportunity where in-game time is paused and the client and server can synchronize data.
+Chronos is the mechanism which governs gameplay-related communications between the server and the client. Instead of being turn-based, this mechanism is designed to allow the user to perceive the game in real-time, while handling the data transmission and synchronization in the background. Its primary implementation is through its exposure as a [REST API](wiki/Web-API:-Chronos).
 
 Assuming that the game starts on 6th Jan 2014 (first Monday of 2014), by default, when the user commits the policies and presses play, the server will return the risk metrics and based on the probabilities calculated, devise a calendar until the end of the month. This calendar will then be stored in a journal on the server and pushed to the client. The calendar will then be parsed through, such that the client can progress game time at their own pace. Fast forwarding simulation time would simply mean that the client parses through the calendar at a faster rate, since the actual execution of the simulation is completely decoupled from the computation. If, at any point, the user pauses the game to review and change his policies, the same process occurs, except that the server will only compute the calendar for the remaining days of the month.
 
-## Considerations
-While some thought was given to the use of WebSockets to allow real time computation on the server, it was ultimately decided that the limited complexity of the computations and the absence of any real-life real-time factor/requirement eliminated this need.
+## Sync
+This is an opportunity for the client to update any changed policies they may have, their current progressed date, and for the server to recompute (if required) the scores, risks, and costs etc. There are typically 3 types of syncs:
+* Monthly Syncs occur at the end of the month, and simulate an organization's monthly reviews of policies. At the end of every month in the game, the user is obliged to review (and update) their policy. From a technical perspective, this guarantees a minimum frequency which a sync occurs.
+* Event Syncs occur whenever the user encounters an event and intervenes, his immediate decision being reflected as a modifier on top of the basic risk calculated from the policy.
+* Data Syncs are user triggered on certain actions (such as login/out). Its purpose is to tell the server the current in-game date of the client, which the server compares (or appends as appropriate) to its own records, and to notify the client the correct date which the server has previously tracked the client on.
 
-## Sync Point (controllers.chronos)
-This is an opportunity for the client to update any changed policies they may have, their current progressed date, and for the server to recompute (if required) the scores, risks, and costs etc. There are typically two types of sync points:
-* Monthly Syncs occur at the end of the month, and simulate an organization's monthly reviews of policies. At the end of every month in the game, the user is obliged to review their policy, events that occurred during the month, and their current statistics (risk metrics and scores). In essence, this guarantees a minimum frequency which a sync occurs.
-* Pause Syncs occur whenever the user pauses the game to review his policies during a standard monthly cycle. If nothing is changed, the actual sync will not occur as no additional computation is required on the server side.
+A sync typically comprises of a number of actions which it can perform:
+* Sync History - notify the server of the date which the client has progressed to, so the certain events can be marked as occurred.
+* Update Policies - update the database to store new policies. This should typically only be done at the end of the month.
+* Update Interventions - update the database to store intervention choices made by the user. This should only (and has to) be done when events occur.
+* Prophesize - generate a new calendar of events based on the current policy and interventions and write to journal.
+* Sync Prophecy - download a calendar of events (from the journal) to the client for the remainder of the month.
 
-The actual sync point has two parts, comprising of synchronizing the timeline, and deriving a new calendar for the client and placing in the journal. While the latter must require the former, the converse is not true, and it is possible for a user to 'save' the game by just synchronizing the timeline, such as when he logs off.
+Events\Sync Type | Monthly | Event | Data
+--- | --- | --- | ---
+Sync History | X | X | X
+Update Policies | X | | 
+Update Interventions | | X | 
+Prophesize | X | X | 
+Sync Prophecy | X | X | Optional
+
 ![sequence diagram for server timeline](https://raw.github.com/mapto/sprks/master/docs/server-timeline.jpg)
 
+
 ## Calendar
-Whilst at the time of writing, there's only one risk factor involved in the simulation (risk of cracked password), this method allows the calendar to store events based on multiple risk dimensions. A sample data set (computed by server based on calculated risks) would therefore be as follows:
+This method allows the calendar to store events based on multiple risk dimensions. A sample data set (computed by server based on calculated risks) would therefore be as follows:
 
  | Cracked Password | Stolen Password | Virus Outbreak | Physical Intrusion
 --- | --- | --- | --- | ---
@@ -58,7 +71,7 @@ The purpose of the cost distribution function is to provide some variability in 
 
 It provides a more realistic aspect within the game, modeling the fact that similar real life events may not always have the same monetary cost/impact (e.g. the losses due to different fires will not incur the same losses).
 
-## Sync Timeline (models.journal)
+## Sync History
 This process first involves a single request noting the current date that the client has progressed to, the costs that should have been incurred since the last sync point. This will be matched to a particular point in the server journal, so the server can identify which days have elapsed and can be committed permanently to the history timeline.
 
 User ID | Date | Incident ID | Cost
@@ -71,18 +84,20 @@ In this example of the journal table, the client may send a JSON string as in th
 
 In the example here, the server will select the first two rows, and derive an expected cost of 5000 + 3000 = 8000. This is then compared with what the client has sent, to verify data integrity. Where discrepancies occur, the computed recent_costs is ignored, and all values on the server journal take precedence. Such rows are then 'made permanent', either by modifying a flag or moving to separate table. The remaining rows are deleted.
 
-To allow the client to just synchronize the timeline (without generating the calendar), an optional flag can be set as in the sample below, such that the new calendar will not be generated and included in the JSON response. If this flag is not explicitly defined, it is assumed to be true, i.e. the calendar will be generated by default.
+The data read from the journal will determine which type of sync it is. For example, if the submitted date matches a date in the journal with events, the server will look for intervention data in the JSON object. Similarly, if the date is the first day of the month, the server will look for new policy data. If intervention data isn't found, the server will return an error message and notify the client to move back one day (to allow the game to run through the event and interventions again). If policy is absent, the server assumes that the policy hasn't changed. In cases where policy/intervention data are submitted but not required, they are ignored by the server.
+
+To allow the client to just synchronize the history (without returning the calendar), an optional flag can be set as in the sample below, such that the new calendar will not be generated and included in the JSON response. If this flag is not explicitly defined, it is assumed to be false, i.e. the calendar will be returned by default.
 
 ### Sample
 ```javascript
 { 
   'date': '2014-02-08',
   'recent_costs': 8000,
-  'prophesize': False,
+  'silentMode': False,
 }
 ```
 
-## Calendar (Prophecy) Generation (models.prophet)
+## Calendar (Prophecy) Generation
 The client's policies configuration are kept in sync with the server by a different mechanism, triggered whenever he changes its settings. Hence to compute the dates, the server only needs to fetch the most recent policy configuration for the user from the database to compute the upcoming calendar.
 
 Although this area of the internals are yet to be finalized, the current model for calendar generation is as follows:
