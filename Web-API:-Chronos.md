@@ -1,13 +1,15 @@
 ### POST /api/chronos/sync
 Synchronizes the following data:
-* Elapsed time
-* Risks
-* Rankings
-* Prophesies
-* Interventions
-* Policy changes (on monthly syncs only)
+* Upload
+  * Elapsed time
+  * Interventions (on event trigger only)
+  * Policy changes (on monthly syncs only)
+* Download
+  * Risks
+  * Rankings
+  * Prophesies
 
-Chronos is the main game engine which governs gameplay-related communications between the server and the client. While its primary responsibility is to keep the client and server in sync, because all user inputs (interventions and policy changes) will result in new prophesy, such related communications will also piggyback on the same communication channel/API. See the [spec](wiki/Chronos) for details.
+Chronos is the mechanism which governs gameplay-related communications between the server and the client. While its primary responsibility is to keep the client and server in sync, because all user inputs (interventions and policy changes) will result in new prophesy, such related communications will also piggyback on the same communication channel/API. See the [spec](wiki/Chronos) for details.
 #### Request
 
 ##### Sample
