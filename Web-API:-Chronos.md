@@ -1,11 +1,13 @@
 ### POST /api/chronos/sync
 Synchronizes the following data:
-* Passed time
-* Scores (risks, rankings)
-* Future prediction
+* Elapsed time
+* Risks
+* Rankings
+* Prophesies
+* Interventions
 * Policy changes (on monthly syncs only)
 
-Chronos is the main game engine which governs gameplay-related communications between the server and the client.
+Chronos is the main game engine which governs gameplay-related communications between the server and the client. While its primary responsibility is to keep the client and server in sync, because all user inputs (interventions and policy changes) will result in new prophesy, such related communications will also piggyback on the same communication channel/API. See the [spec](wiki/Chronos) for details.
 #### Request
 
 ##### Sample
@@ -15,7 +17,29 @@ Chronos is the main game engine which governs gameplay-related communications be
   'date': 'YYYY-MM-DD',
   'newCosts': 10000,
   'prophesize': false,
-  'policy': 
+  'policyUpdate': [
+    {
+      'employee': ['executive', 'contractor'],
+      'location': ['office', 'home'],
+      'device': ['mobile', 'desktop'],
+      'policyDelta': {
+        'plen': 12,
+        'pdict': true
+      }
+    },
+    {
+      'employee': ['office_worker', 'road_worker'],
+      'location': ['office', 'public'],
+      'device': ['desktop', 'laptop'],
+      'policyDelta': {
+        'plen': 8
+        'psets': 3
+      }
+    }],
+  'intervention': {
+    'incidentId': 2
+    'action': 1
+  }
 }
 ```
 
@@ -25,7 +49,9 @@ Chronos is the main game engine which governs gameplay-related communications be
 
 ```javascript
 { 
-  'date': 'YYYY-MM-DD' 
+  'date': 'YYYY-MM-DD',
+  'policyAccept': true,
+  'interventionAccept': true,
   'history': [
     {
       'date': '2014-01-20',
