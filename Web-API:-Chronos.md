@@ -19,7 +19,7 @@ Chronos is the mechanism which governs gameplay-related communications between t
 {
   'date': 'YYYY-MM-DD',
   'newCosts': 10000,
-  'prophesize': false,
+  'silentMode': false,
   'policyUpdate': [
     {
       'employee': ['executive', 'contractor'],
