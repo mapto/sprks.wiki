@@ -16,13 +16,15 @@ A sync typically comprises of a number of actions which it can perform:
 * Prophesize - generate a new calendar of events based on the current policy and interventions and write to journal.
 * Sync Prophecy - download a calendar of events (from the journal) to the client for the remainder of the month.
 
-Events\Sync Type | Monthly | Event | Data
+Action\Sync Type | Monthly | Event | Data
 --- | --- | --- | ---
 Sync History | X | X | X
 Update Policies | X | | 
 Update Interventions | | X | 
 Prophesize | X | X | 
 Sync Prophecy | X | X | Optional
+
+A special case is at the end of the month (technically 0000h of the first day of the next month), if the client has to submit both intervention and new policy data. The server should reflect this, by reading the journal of events and checking for the days in the month, and look for both new policy and intervention data.
 
 ![sequence diagram for server timeline](https://raw.github.com/mapto/sprks/master/docs/server-timeline.jpg)
 
@@ -101,6 +103,7 @@ To allow the client to just synchronize the history (without returning the calen
 The client's policies configuration are kept in sync with the server by a different mechanism, triggered whenever he changes its settings. Hence to compute the dates, the server only needs to fetch the most recent policy configuration for the user from the database to compute the upcoming calendar.
 
 Although this area of the internals are yet to be finalized, the current model for calendar generation is as follows:
+
 1. For each risk type, the controller sends a request to the simulation with the risk type as parameter. 
 2. For that risk type, the simulation will then return an array (currently of size one, but potentially more; it should also be able to handle empty arrays) of type Incident. This will contain specifications for the incident, as outlined above, including the max and min costs, as well as the incident's computed probability for the given policy settings. Note that each incident can only be caused by one risk type; there are currently no plans to account for multiple risk factors for each incident. In case similar incidents are caused by different risks, they will be described differently (e.g. intrusion caused by cracked password vs intrusion caused by unsecured ports). 
 3. With the aid of a random number, the generator will then loop through the remaining days of the month, and determine whether or not each incident will occur on each day based on the probability. We assume that each day takes the form of a Bernoulli experiment for each incident, the probability is fixed, and each day is independent from each other. The result will be similar to the table shown above in the Calendar section. 
@@ -109,52 +112,52 @@ Although this area of the internals are yet to be finalized, the current model f
 
 On eventless dates, the JSON will either include an object with an empty 'events' array (may contain other attributes), or the absence of an object for that they altogether. Consumers of this API are expected to be able to handle both cases.
 
-The JSON response will contain a 'history' attribute in addition to a calendar (called 'prophecy' to imply that it's in the perceived future). The data format of the history is identical to that of the prophecy (list/array), except its dates and events are in the past. This is used to assist with the synchronization on the client side, ensuring that all recent events are kept track of. It contains all events that's occurred in that same month. If a sync was performed on the 15th of the month, this object will contain event for dates up to (but not including) the 15th. After a sync at the end of a month, it's assumed that the time has passed to 00:00h of the first day of the new month, hence this array should be empty.
+The JSON response will contain recent history within the calendar (i.e. dates and events in the past and future). This is used to assist with the synchronization on the client side, ensuring that all recent events are kept track of, and to allow error recovery, such as when time has not elapsed properly, and certain intervention choices were not made. It contains all events that's occurred in that same month. After a sync at the end of a month, it's assumed that the time has passed to 00:00h of the first day of the new month, hence this array should be empty.
 
-A 'date' attribute will also be returned, to maintain synchronization. This should be the same value as what was sent to the server to initiate the sync in the first place. If it is different from the original request value, the client should initiate the request again. All dates in the 'prophecy' should be after this date and similarly, all dates in the 'history' attribute should be before this date.
+A 'date' attribute will also be returned, to maintain synchronization. This should be the same value as what was sent to the server to initiate the sync in the first place. If it is different from the original request value, the client should set the game clock to the returned date.
 
 ### Sample
 ```javascript
 { 
-  'date': 'YYYY-MM-DD' 
-  'history': [ 
-    { 
-      'date': '2014-01-20', 
-      'events': [ 
-        { 
-        'incdt_id': 5, 
-        'cost': 2000 
-        }
-      ] 
-    }, 
-    { 
-      'date': '2014-01-21', 
-      events: [] 
-    } 
-  ], 
-  'prophecy': [ 
-    { 
-      'date': '2014-02-05', 
-       events: [ 
-        { 
-          'incdt_id': 1, 
-          'cost': 7000000 
-        }, 
-        { 
-          'incdt_id': 4, 
-          'cost' 5000 
-        }
-      ] 
-    },
-    { 
-      'date': '2014-02-07', 
+  'date': 'YYYY-MM-DD',
+  'policyAccept': true,
+  'interventionAccept': true,
+  'calendar': [
+    {
+      'date': '2014-01-20',
       'events': [
-        { 
-          'incdt_id': 8, 
-          'cost' 1000 
+        {
+        'incdt_id': 5,
+        'cost': 2000
         }
-      ] 
-    } 
-  ] 
+      ]
+    },
+    {
+      'date': '2014-01-21',
+      events: []
+    },
+    {
+      'date': '2014-02-05',
+       events: [
+        {
+          'incdt_id': 1,
+          'cost': 7000000
+        },
+        {
+          'incdt_id': 4,
+          'cost' 5000
+        }
+      ]
+    },
+    {
+      'date': '2014-02-07',
+      'events': [
+        {
+          'incdt_id': 8,
+          'cost' 1000
+        }
+      ]
+    }
+  ]
 }
 ```
