@@ -55,7 +55,7 @@ Chronos is the mechanism which governs gameplay-related communications between t
   'date': 'YYYY-MM-DD',
   'policyAccept': true,
   'interventionAccept': true,
-  'history': [
+  'calendar': [
     {
       'date': '2014-01-20',
       'events': [
@@ -68,9 +68,7 @@ Chronos is the mechanism which governs gameplay-related communications between t
     {
       'date': '2014-01-21',
       events: []
-    }
-  ],
-  'prophecy': [
+    },
     {
       'date': '2014-02-05',
        events: [
