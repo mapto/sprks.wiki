@@ -39,10 +39,15 @@ Chronos is the mechanism which governs gameplay-related communications between t
         'psets': 3
       }
     }],
-  'intervention': {
-    'incidentId': 2
-    'action': 1
-  }
+  'intervention': [
+    {
+      'incidentId': 2,
+      'action': 1
+    },
+    {
+      'incidentId': 5,
+      'action': 3
+    }
 }
 ```
 
