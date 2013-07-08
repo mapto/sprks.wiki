@@ -99,3 +99,10 @@ Chronos is the mechanism which governs gameplay-related communications between t
   ]
 }
 ```
+
+```javascript
+{
+  'success': False,
+  'messages': ['Unauthorized']
+}
+```
