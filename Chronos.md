@@ -90,12 +90,14 @@ The data read from the journal will determine which type of sync it is. For exam
 
 To allow the client to just synchronize the history (without returning the calendar), an optional flag can be set as in the sample below, such that the new calendar will not be generated and included in the JSON response. If this flag is not explicitly defined, it is assumed to be false, i.e. the calendar will be returned by default.
 
-### Sample
+### Partial Sample
 ```javascript
-{ 
+{
+  ...
   'date': '2014-02-08',
   'recent_costs': 8000,
   'silentMode': False,
+  ...
 }
 ```
 
@@ -116,48 +118,18 @@ The JSON response will contain recent history within the calendar (i.e. dates an
 
 A 'date' attribute will also be returned, to maintain synchronization. This should be the same value as what was sent to the server to initiate the sync in the first place. If it is different from the original request value, the client should set the game clock to the returned date.
 
-### Sample
+'policyAccept' and 'interventionAccept' are used to denote whether a policy or intervention update was written to the database.
+
+### Partial Sample
 ```javascript
-{ 
+{
+  ...
   'date': 'YYYY-MM-DD',
   'policyAccept': true,
   'interventionAccept': true,
   'calendar': [
-    {
-      'date': '2014-01-20',
-      'events': [
-        {
-        'incdt_id': 5,
-        'cost': 2000
-        }
-      ]
-    },
-    {
-      'date': '2014-01-21',
-      events: []
-    },
-    {
-      'date': '2014-02-05',
-       events: [
-        {
-          'incdt_id': 1,
-          'cost': 7000000
-        },
-        {
-          'incdt_id': 4,
-          'cost' 5000
-        }
-      ]
-    },
-    {
-      'date': '2014-02-07',
-      'events': [
-        {
-          'incdt_id': 8,
-          'cost' 1000
-        }
-      ]
-    }
-  ]
+    ...
+  ],
+  ...
 }
 ```
