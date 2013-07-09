@@ -12,7 +12,7 @@ Synchronizes the following data:
 Chronos is the mechanism which governs gameplay-related communications between the server and the client. While its primary responsibility is to keep the client and server in sync, because all user inputs (interventions and policy changes) will result in new prophesy, such related communications will also piggyback on the same communication channel/API. See the [spec](/mapto/sprks/wiki/Chronos) for details.
 
 #### Request
-
+initPolicy tells the server to dump the user's policies to the client to populate the client.
 ##### Sample
 
 ```javascript
@@ -20,6 +20,7 @@ Chronos is the mechanism which governs gameplay-related communications between t
   'date': 'YYYY-MM-DD',
   'newCosts': 10000,
   'silentMode': false,
+  'initPolicy': true,
   'policyUpdate': [
     {
       'employee': ['executive', 'contractor'],
@@ -96,7 +97,21 @@ Chronos is the mechanism which governs gameplay-related communications between t
         }
       ]
     }
-  ]
+  ],
+  'policy': {
+    'pw_policy': {
+      'plen': 8,
+      'psets': 2,
+      'pdict': 0,
+      'phist': 1,
+      'prenew': 1,
+      'pattempts': 0,
+      'precovery': 1
+    },
+    'biometrics': {
+      ...
+    }
+  }
 }
 ```
 
