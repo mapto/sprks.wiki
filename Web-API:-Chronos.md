@@ -27,8 +27,13 @@ initPolicy tells the server to dump the user's policies to the client to populat
       'location': ['office', 'home'],
       'device': ['mobile', 'desktop'],
       'policyDelta': {
-        'plen': 12,
-        'pdict': true
+        'pw_policy': {
+          'plen': 12,
+          'pdict': true
+        },
+        'passface': {
+          ...
+        }
       }
     },
     {
@@ -36,8 +41,10 @@ initPolicy tells the server to dump the user's policies to the client to populat
       'location': ['office', 'public'],
       'device': ['desktop', 'laptop'],
       'policyDelta': {
-        'plen': 8
-        'psets': 3
+        'pw_policy': {
+          'plen': 8
+          'psets': 3
+        }
       }
     }],
   'intervention': [
