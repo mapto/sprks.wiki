@@ -27,13 +27,8 @@ initPolicy tells the server to dump the user's policies to the client to populat
       'location': ['office', 'home'],
       'device': ['mobile', 'desktop'],
       'policyDelta': {
-        'pw_policy': {
-          'plen': 12,
-          'pdict': true
-        },
-        'passface': {
-          ...
-        }
+        'plen': 12,
+        'pdict': true
       }
     },
     {
@@ -41,10 +36,8 @@ initPolicy tells the server to dump the user's policies to the client to populat
       'location': ['office', 'public'],
       'device': ['desktop', 'laptop'],
       'policyDelta': {
-        'pw_policy': {
-          'plen': 8
-          'psets': 3
-        }
+        'plen': 8
+        'psets': 3
       }
     }],
   'intervention': [
@@ -105,8 +98,11 @@ initPolicy tells the server to dump the user's policies to the client to populat
       ]
     }
   ],
-  'policy': {
-    'pw_policy': {
+  'policy': [
+    {
+      'employee': 'executive',
+      'location': 'home',
+      'device': 'mobile',
       'plen': 8,
       'psets': 2,
       'pdict': 0,
@@ -115,9 +111,13 @@ initPolicy tells the server to dump the user's policies to the client to populat
       'pattempts': 0,
       'precovery': 1
     },
-    'biometrics': {
+    {
+      'employee': 'executive',
+      'location': 'home',
+      'device': 'mobile',
       ...
-    }
+    },
+    ...27 combinations of employee, location, device...
   }
 }
 ```
