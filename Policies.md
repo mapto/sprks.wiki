@@ -1,12 +1,33 @@
+### Policy Model
+Currently the policy is meant to support 3 authentication mechanisms:
+* password - see [model in code](https://github.com/mapto/sprks/blob/master/models/pw_policy.py) for a description
+* biometric - contains only "bdata", which can be either 0 (corresponding to "fingerprint"), and 1 ("iris-scan")
+* passface (more accurately image-based)
+
 ### POST /api/chronos/policy
 
 #### Request
 
-##### Sample
+There are three cases when policy content is being sent from client to server:
+* User changes parameters: the list of changes is being sent as a dictionary corresponding to the policy name
+* User disables a mechanism: an empty dictionary is passed corresponding to that policy name
+* User doesn't change a policy: the policy name is not being sent
 
-```javascript
-
+##### Examples
+No authentication mechanism used:
+```policy_delta {
+"pwpolicy": 0
+"passfaces": 0
+"biometric": 0
+}
 ```
+Use password and biometric:
+```policy_delta {
+"pwpolicy": {"plen": 8, "phist": 2}
+"biometric": {"bdata": 0}
+}
+```
+
 
 #### Response
 
