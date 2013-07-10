@@ -27,10 +27,9 @@ initPolicy tells the server to dump the user's policies to the client to populat
       'location': ['office', 'home'],
       'device': ['mobile', 'desktop'],
       'policyDelta': {
-       'pwpolicy': {'plen': 12,
-        'pdict': true},
-      'passfacepolicy': {},
-       'biopolicy': {'bdata': 2}
+       'pwpolicy': {'plen': 12, 'pdict': true},
+      'passfaces': {},
+       'biometric': {'bdata': 2}
       }
     },
     {
@@ -40,8 +39,8 @@ initPolicy tells the server to dump the user's policies to the client to populat
       'policyDelta': {
        'pwpolicy': {'plen': 8
         'psets': 3},
-       'passfacepolicy': {'pdata':1},
-       'biopolicy': {}
+       'passfaces': {'pdata':1},
+       'biometric': {}
       }
     }],
   'intervention': [
