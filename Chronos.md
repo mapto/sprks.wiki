@@ -6,21 +6,19 @@ Assuming that the game starts on 6th Jan 2014 (first Monday of 2014), by default
 ## Sync
 This is an opportunity for the client to update any changed policies they may have, their current progressed date, and for the server to recompute (if required) the scores, risks, and costs etc. There are typically 3 types of syncs:
 * Monthly Syncs occur at the end of the month, and simulate an organization's monthly reviews of policies. At the end of every month in the game, the user is obliged to review (and update) their policy. From a technical perspective, this guarantees a minimum frequency which a sync occurs.
-* Event Syncs occur whenever the user encounters an event and intervenes, his immediate decision being reflected as a modifier on top of the basic risk calculated from the policy.
+* Event Syncs occur whenever the user encounters an event which will have an impact on the risk.
 * Data Syncs are user triggered on certain actions (such as login/out). Its purpose is to tell the server the current in-game date of the client, which the server compares (or appends as appropriate) to its own records, and to notify the client the correct date which the server has previously tracked the client on.
 
 A sync typically comprises of a number of actions which it can perform:
 * Sync History - notify the server of the date which the client has progressed to, so the certain events can be marked as occurred.
 * Update Policies - update the database to store new policies. This should typically only be done at the end of the month.
-* Update Interventions - update the database to store intervention choices made by the user. This should only (and has to) be done when events occur.
 * Prophesize - generate a new calendar of events based on the current policy and interventions and write to journal.
 * Sync Prophecy - download a calendar of events (from the journal) to the client for the remainder of the month.
 
 Action\Sync Type | Monthly | Event | Data
 --- | --- | --- | ---
 Sync History | X | X | X
-Update Policies | X | | 
-Update Interventions | | X | 
+Update Policies | X | |  
 Prophesize | X | X | 
 Sync Prophecy | X | X | Optional
 
