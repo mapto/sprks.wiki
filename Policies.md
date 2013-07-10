@@ -15,14 +15,16 @@ There are three cases when policy content is being sent from client to server:
 
 ##### Examples
 No authentication mechanism used:
-```policy_delta {
+```
+policy_delta {
 "pwpolicy": 0
 "passfaces": 0
 "biometric": 0
 }
 ```
 Use password and biometric:
-```policy_delta {
+```
+policy_delta {
 "pwpolicy": {"plen": 8, "phist": 2}
 "biometric": {"bdata": 0}
 }
