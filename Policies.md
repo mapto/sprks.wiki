@@ -17,9 +17,9 @@ There are three cases when policy content is being sent from client to server:
 No authentication mechanism used:
 ```
 policyDelta {
-"pwpolicy": 0
-"passfaces": 0
-"biometric": 0
+"pwpolicy": {}
+"passfaces": {}
+"biometric": {}
 }
 ```
 Use password and biometric:
@@ -27,6 +27,7 @@ Use password and biometric:
 policyDelta {
 "pwpolicy": {"plen": 8, "phist": 2}
 "biometric": {"bdata": 0}
+"pasfaces": {}
 }
 ```
 
