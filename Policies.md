@@ -2,7 +2,7 @@
 Currently the policy is meant to support 3 authentication mechanisms:
 * password - see [model in code](https://github.com/mapto/sprks/blob/master/models/pw_policy.py) for a description
 * biometric - contains only "bdata", which can be either 0 (corresponding to "fingerprint"), and 1 ("iris-scan")
-* passface (more accurately image-based)
+* passfaces (more accurately image-based) - contains only "pdata", taking values 0 ("passface"), 1 ("swipe-lock")
 
 ### POST /api/chronos/policy
 
