@@ -8,6 +8,7 @@ Project SPRKS is an exploratory simulation game featuring the real-life complexi
 * __Architecture__
   * [Chronos](wiki/Chronos)
   * [Storytelling](wiki/Storytelling)
+  * [Policies](wiki/Policies)
 * __Simulator__
   * [Security Risk and Cost](wiki/Risk-and-Cost)
   * [Company Model](wiki/Company-Model)
