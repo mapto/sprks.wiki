@@ -13,12 +13,13 @@ Chronos is the mechanism which governs gameplay-related communications between t
 
 #### Request
 * initPolicy tells the server to dump the user's policies to the client to populate the client. In other words, setting this to true tells server to send a policy back.
-* silentMode - unless you specifically want to use it, don't bother to set it
+* silentMode suppresses the 'calendar' attribute in the response.
+
 ##### Sample
 
 ```javascript
 {
-  'date': 'YYYY-MM-DD',
+  'date': '2014-02-01',
   'newCosts': 10000,
   'silentMode': false,
   'initPolicy': true,
