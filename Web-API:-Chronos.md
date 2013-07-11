@@ -12,7 +12,8 @@ Synchronizes the following data:
 Chronos is the mechanism which governs gameplay-related communications between the server and the client. While its primary responsibility is to keep the client and server in sync, because all user inputs (interventions and policy changes) will result in new prophesy, such related communications will also piggyback on the same communication channel/API. See the [spec](/mapto/sprks/wiki/Chronos) for details.
 
 #### Request
-initPolicy tells the server to dump the user's policies to the client to populate the client. In other words, setting this to true tells server to send a policy back.
+* initPolicy tells the server to dump the user's policies to the client to populate the client. In other words, setting this to true tells server to send a policy back.
+* silentMode - unless you specifically want to use it, don't bother to set it
 ##### Sample
 
 ```javascript
