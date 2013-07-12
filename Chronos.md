@@ -94,7 +94,6 @@ To allow the client to just synchronize the history (without returning the calen
   ...
   'date': '2014-02-08',
   'newCosts': 8000,
-  'silentMode': False,
   ...
 }
 ```
