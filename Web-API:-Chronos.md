@@ -25,9 +25,9 @@ Chronos is the mechanism which governs gameplay-related communications between t
   'initPolicy': true,
   'policyUpdate': [
     {
-      'employee': ['executive', 'contractor'],
+      'employee': ['executives', 'road'],
       'location': ['office', 'home'],
-      'device': ['mobile', 'desktop'],
+      'device': ['phone', 'desktop'],
       'policyDelta': {
        'pwpolicy': {'plen': 12, 'pdict': true},
       'passfaces': {},
@@ -105,9 +105,9 @@ Chronos is the mechanism which governs gameplay-related communications between t
   ],
   'policy': [
     {
-      'employee': 'executive',
-      'location': 'home',
-      'device': 'mobile',
+      'employee': ['executives', 'road'],
+      'location': ['office', 'home'],
+      'device': ['phone', 'desktop'],
       'plen': 8,
       'psets': 2,
       'pdict': 0,
