@@ -2,14 +2,13 @@
 Synchronizes the following data:
 * Upload
   * Elapsed time
-  * Interventions (on event trigger only)
   * Policy changes (on monthly syncs only)
 * Download
   * Risks
   * Rankings
   * Prophesies
 
-Chronos is the mechanism which governs gameplay-related communications between the server and the client. While its primary responsibility is to keep the client and server in sync, because all user inputs (interventions and policy changes) will result in new prophesy, such related communications will also piggyback on the same communication channel/API. See the [spec](/mapto/sprks/wiki/Chronos) for details.
+Chronos is the mechanism which governs gameplay-related communications between the server and the client. While its primary responsibility is to keep the client and server in sync, because all user inputs (policy changes) will result in new prophesy, such related communications will also piggyback on the same communication channel/API. See the [spec](/mapto/sprks/wiki/Chronos) for details.
 
 #### Request
 * initPolicy tells the server to dump the user's policies to the client to populate the client. In other words, setting this to true tells server to send a policy back.
@@ -42,16 +41,7 @@ Chronos is the mechanism which governs gameplay-related communications between t
        'passfaces': {'pdata':1},
        'biometric': {}
       }
-    }],
-  'intervention': [
-    {
-      'incidentId': 2,
-      'action': 1
-    },
-    {
-      'incidentId': 5,
-      'action': 3
-    }
+    }]
 }
 ```
 
@@ -63,7 +53,7 @@ Chronos is the mechanism which governs gameplay-related communications between t
 { 
   'date': 'YYYY-MM-DD',
   'policyAccept': true,
-  'interventionAccept': true,
+  'eventAccept': true,
   'calendar': [
     {
       'date': '2014-01-20',
