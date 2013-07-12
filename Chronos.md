@@ -12,7 +12,7 @@ This is an opportunity for the client to update any changed policies they may ha
 A sync typically comprises of a number of actions which it can perform:
 * Sync History - notify the server of the date which the client has progressed to, so the certain events can be marked as occurred.
 * Update Policies - update the database to store new policies. This should typically only be done at the end of the month.
-* Prophesize - generate a new calendar of events based on the current policy and interventions and write to journal.
+* Prophesize - generate a new calendar of events based on the current policy and events, and write to journal.
 * Sync Prophecy - download a calendar of events (from the journal) to the client for the remainder of the month.
 
 Action\Sync Type | Monthly | Event | Data
@@ -22,7 +22,7 @@ Update Policies | X | |
 Prophesize | X | X | 
 Sync Prophecy | X | X | Optional
 
-A special case is at the end of the month (technically 0000h of the first day of the next month), if the client has to submit both intervention and new policy data. The server should reflect this, by reading the journal of events and checking for the days in the month, and look for both new policy and intervention data.
+A special case is at the end of the month (technically 0000h of the first day of the next month), if the client has to submit both new event and new policy data. The server should reflect this, by reading the journal of events and checking for the days in the month, and look for both new policy and event data.
 
 ![sequence diagram for server timeline](https://raw.github.com/mapto/sprks/master/docs/server-timeline.jpg)
 
@@ -115,7 +115,7 @@ The JSON response will contain recent history within the calendar (i.e. dates an
 
 A 'date' attribute will also be returned, to maintain synchronization. This should be the same value as what was sent to the server to initiate the sync in the first place. If it is different from the original request value, the client should set the game clock to the returned date.
 
-'policyAccept' and 'interventionAccept' are used to denote whether a policy or intervention update was written to the database.
+'policyAccept' and 'eventAccept' are used to denote whether a policy or event update was written to the database.
 
 ### Partial Sample
 ```javascript
@@ -123,7 +123,7 @@ A 'date' attribute will also be returned, to maintain synchronization. This shou
   ...
   'date': 'YYYY-MM-DD',
   'policyAccept': true,
-  'interventionAccept': true,
+  'eventAccept': true,
   'calendar': [
     ...
   ],
