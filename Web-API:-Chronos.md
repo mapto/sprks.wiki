@@ -35,7 +35,7 @@ Chronos is the mechanism which governs gameplay-related communications between t
       }
     },
     {
-      'employee': ['office_worker', 'road_worker'],
+      'employee': ['desk', 'road'],
       'location': ['office', 'public'],
       'device': ['desktop', 'laptop'],
       'policyDelta': {
@@ -117,12 +117,12 @@ Chronos is the mechanism which governs gameplay-related communications between t
       'precovery': 1
     },
     {
-      'employee': 'executive',
+      'employee': 'executives',
       'location': 'home',
-      'device': 'mobile',
+      'device': 'phone',
       ...
     },
-    ...27 combinations of employee, location, device...
+    ...all combinations of employee, location, device...
   }
 }
 ```
