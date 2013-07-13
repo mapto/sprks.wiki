@@ -1,0 +1,1 @@
+The user can update the policy only once a month. In the remaining time he can collect feedback from users and decide to implement interventions. There are [example definitions](https://github.com/mapto/sprks/tree/master/static/interventions) in the code.
