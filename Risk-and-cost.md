@@ -18,6 +18,9 @@ Risks also have possible impact. This is a range of possible costs of the risk o
 The current cost of risk is its expected value, which is probability x impact. This is currently not calculated by the system.
 
 ## Cost
+
+Currently we calculate productivity cost as defined in function calc_prod_cost in [simulation](https://github.com/mapto/sprks/blob/master/sim/simulation.py).
+
 The combination of policies has a cost.
 
 This cost has three components
@@ -27,5 +30,9 @@ This cost has three components
  * productivity cost - this is calculated according to a clear formula (see related studies in Dropbox)
  * compliance cost - this is similar to productivity cost, but less clear. That's why it might be also estimated by a machine learning algorithm.
 
-## Incidents
-Incidents are sample cases of occurring risks. (see the corresponding [data in the repository](https://github.com/mapto/sprks/tree/master/static/incidents))
+### Costs to be represented
+
+* Immediate cost of policy configuration, [risk](Risk-and-Cost)/[incident](Incidents)
+occurrence or [intervention](Interventions).
+* Maintenance cost of policy configuration or intervention
+* Compliance cost of policy configuration or intervention
