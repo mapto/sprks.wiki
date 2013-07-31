@@ -82,7 +82,7 @@ User ID | Date | Incident ID | Cost
 
 In this example of the journal table, the client may send a JSON string as in the sample request below. The server then looks for all the dates _up to but not including_ the date specified. While the events in the database are assumed to occur in the middle of the day, dates always specify 00:00h when it refers to a moment in time.
 
-In the example here, the server will select the first two rows, and derive an expected cost of 5000 + 3000 = 8000. This is then compared with what the client has sent, to verify data integrity. Where discrepancies occur, the computed newCosts is ignored, and all values on the server journal take precedence. Such rows are then 'made permanent', either by modifying a flag or moving to separate table. The remaining rows are deleted.
+Where discrepancies occur, all values on the server journal take precedence. Such rows are then 'made permanent', either by modifying a flag or moving to separate table. The remaining rows are deleted.
 
 The data read from the journal will determine which type of sync it is. For example, if the submitted date matches a date in the journal with events, the server will look for intervention data in the JSON object. Similarly, if the date is the first day of the month, the server will look for new policy data. If intervention data isn't found, the server will return an error message and notify the client to move back one day (to allow the game to run through the event and interventions again). If policy is absent, the server assumes that the policy hasn't changed. In cases where policy/intervention data are submitted but not required, they are ignored by the server.
 
@@ -93,7 +93,6 @@ To allow the client to just synchronize the history (without returning the calen
 {
   ...
   'date': '2014-02-08',
-  'newCosts': 8000,
   ...
 }
 ```
