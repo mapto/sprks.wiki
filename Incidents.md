@@ -3,6 +3,7 @@ Incidents are sample cases of occurring risks. (see the corresponding [data in t
 The description part of the incident features a quote that shows employee attitude towards the policy. It is visible also before an incident occurs.
 
 For easier readability a list is extracted here. Numbers correspond to incident ids. Take care to make sure that is up to date when you read it.
+
 1. "default"
 2. "too_demanding"
 3. "eternal"
