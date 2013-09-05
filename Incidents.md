@@ -4,23 +4,23 @@ The description part of the incident features a quote that shows employee attitu
 
 For easier readability a list is extracted here. Numbers correspond to incident ids. Take care to make sure that is up to date when you read it.
 
-1. "default"
-2. "too_demanding"
-3. "eternal"
-4. "unlimited-attempts"
-5. "easy_secure"
-6. "infrequent_use"
-7. "hard_secure"
-8. "no_pass"
-9. "very_easy"
+1. default
+2. too_demanding
+3. eternal
+4. unlimited-attempts
+5. easy_secure
+6. infrequent_use
+7. hard_secure
+8. no_pass
+9. very_easy
 10. absent?
-11. "easy_recovery"
-12. "too_hard"
-13. "plain_words"
-14. "too_often"
-15. "many_phrases"
-16. "moderately_easy"
-17. "touchscreen_public"
-18. absent?
+11. easy_recovery
+12. too_hard
+13. plain_words
+14. too_often
+15. many_phrases
+16. moderately_easy
+17. touchscreen_public
+18. laptop_fingerprint
 
 The ones indicated with absent should have been created and currently missing. This is an issue to be fixed ASAP.
