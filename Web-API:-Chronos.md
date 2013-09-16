@@ -1,4 +1,4 @@
-### POST /api/chronos/sync
+### POST /api/chronos/update
 Synchronizes the following data:
 * Upload
   * Elapsed time
@@ -121,3 +121,5 @@ Chronos is the mechanism which governs gameplay-related communications between t
   'messages': ['Unauthorized']
 }
 ```
+
+##### Sequence diagram of the process of the policy update
