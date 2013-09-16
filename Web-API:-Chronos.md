@@ -122,4 +122,5 @@ Chronos is the mechanism which governs gameplay-related communications between t
 }
 ```
 
-##### Sequence diagram of the process of the policy update
+#### Sequence diagram of the process of the policy update
+
