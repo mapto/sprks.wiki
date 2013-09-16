@@ -90,27 +90,7 @@ Chronos is the mechanism which governs gameplay-related communications between t
         }
       ]
     }
-  ],
-  'policy': [
-    {
-      'employee': ['executives', 'road'],
-      'location': ['office', 'home'],
-      'device': ['phone', 'desktop'],
-      'plen': 8,
-      'psets': 2,
-      'pdict': 0,
-      'phist': 1,
-      'prenew': 1,
-      'pattempts': 0,
-      'precovery': 1
-    },
-    {
-      'employee': 'executives',
-      'location': 'home',
-      'device': 'phone',
-      ...
-    },
-    ...all combinations of employee, location, device...
+  ]
   }
 }
 ```
