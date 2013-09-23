@@ -13,7 +13,7 @@ For easier readability a list is extracted here. Numbers correspond to incident 
 7. hard_secure
 8. no_pass
 9. very_easy
-10. absent?
+10. double_nonpass
 11. easy_recovery
 12. too_hard
 13. plain_words
