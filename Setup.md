@@ -37,4 +37,5 @@ For testing and development:
 1. Clone the master branch.
 2. Create a new database, and create the appropriate tables from the [schema](https://github.com/mapto/sprks/blob/master/static/sql/schema.sql).
 3. Copy the [configuration file](https://github.com/mapto/sprks/blob/master/static/config/settings.py) to the root directory of the project (sprks/) as settings.py with the database settings set as required.
-4. Run main.py to launch the inbuilt server, or run the web server of choice as configured during web.py setup.
+4. Change ownership of /sessions/ directory so that server deamon has access to create and delete files in it.
+5. Configure the web server (no need to do that for development - web.py runs its own server). Then run main.py to launch the inbuilt server, or run the web server of choice as configured during web.py setup.
