@@ -22,7 +22,18 @@ Obviously this introduces great level of complexity (i.e. manipulation of 27 ind
 Part of the proposed solution was to allow for the selection of several policy contexts at the same time (use checkboxes, rather than option/radio buttons). This way any changes get applied to all selected policies.
 
 ## Policies
-Described in detail in the [Policies](Policies) page. Policies get applied at the end of the month, but users are still allowed to change them continuously. The effect is that changes get accumulated in memory and applied at the end of the month.
+A non-expert explanation of policies is provided here:
+* Minimum password length (plen) - Defines the minimum length that the system requires for user passwords. Typically if a user attempts to define a shorter password, the system would reject it and ask for a new one. Possible values are 0 (no lower limit on passwords, which practically allows users to set empty passwords); 6, 8, 10, 12 symbols minimum.
+* Minimum number of password sets (psets) - Defines the minimum number of symbol sets that the system requires for user passwords. Typically systems ask users to define passwords that would have elements from more than one of the following sets: lowercase letters (a-z), uppercase letters (A-Z), numbers (0-9), special symbols (e.g. ,.+-!"`'#). Possible values are anything between 1 and 4 symbol sets required.
+* Matching passwords against dictionaries (pdict) - This is just a yes/no value, i.e. should words from the dictionary be disallowed or not.
+* Checking new passwords for similarity with old password (phist) -
+* prenew
+* pattempts
+* precovery
+* biometric - contains only "bdata", which can be either 1 (corresponding to "fingerprint"), and 2 ("iris-scan")
+* passfaces (more accurately image-based) - contains only "pdata", taking values 1 ("passface"), 2 ("swipe-lock")
+
+The technical implementation is discussed in the [Policies](Policies) page. Policies get applied at the end of the month, but users are still allowed to change them continuously. The effect is that changes get accumulated in memory and applied at the end of the month.
 
 ## Issues
 1. How can context management be visualized?
