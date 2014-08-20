@@ -17,3 +17,5 @@ I have been re-hired to do the same job, at the same level of pay, but without b
 #### Susie Queue (32), PA to Department Head:
 
 The main problem I have with my job is that IT support is terrible. It used to be the case that the department was in the same building, and you knew you could walk in or call them up and speak to the same people you spoke to last time. A bottle of wine at Christmas kept them happy and I always got things fixed in time. Now it is some random person half the world away that doesn't know me from Adam. Not having that personal relationship makes things more difficult and everything takes twice as long to get fixed. This can be a real problem when the boss is under pressure and the latest round of password changes has locked me out of his email account.
+
+Further employees are provided in the [definition of the view](https://github.com/mapto/sprks/blob/FinalYearProject/views/index.html) (lines 135-170 in [commit from 27 April](https://github.com/mapto/sprks/commit/ca4d13a97dfc362d13072d81bcbb060ec30ee398#diff-f1891d0fc991bc126181b34bc856fa29)) in the branch FinalYearProject.
