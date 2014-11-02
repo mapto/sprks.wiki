@@ -6,4 +6,4 @@ This is an explanation of the [branches](https://github.com/mapto/sprks/branches
 * DecisionTrees - a very early version estimating responses to policies, based on decision trees. There is a procedure to visualise decision trees which allows to explore and review them.
 * webAPI - early transition version
 * SPA - transition to [single-page_application](https://en.wikipedia.org/wiki/Single-page_application)
-* FinalYearProject - student project about incremental 
+* FinalYearProject - student project about increase of complexity over time: number of characters, number of policies, visuals: reports table iconified
