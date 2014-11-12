@@ -1,6 +1,6 @@
 The Security Policy Risk Simulator hosted here is an open source experimental project, developed at the UCL Information Security Research Group and supported by [Intel](http://www.intel.com/) and [IBM](http://www.ibm.com/). The simulations hosted here are different experiments about awareness development on the [Compliance Budget](http://hornbeam.cs.ucl.ac.uk/hcs/people/documents/Adam%27s%20Publications/Compliance%20Budget%20final.pdf) framework. Target users are novice security officers that need to understand the prominence of human factors in information security.
 
-**Warning:** The experimental platforms support only [Google Chrome](http://www.google.com/chrome/). Mobile interfaces are not supported.
+**Warning:** The experimental websites support only [Google Chrome](http://www.google.com/chrome/). Mobile interfaces are not supported.
 
 Current version:
 * [Baseline version](http://orpheus.cs.ucl.ac.uk/sprks-master) ([code](https://github.com/mapto/sprks)) ([known issues](https://github.com/mapto/sprks/issues))
