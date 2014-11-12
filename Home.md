@@ -3,7 +3,7 @@ The Security Policy Risk Simulator hosted here is an open source experimental pr
 The experimental platforms support only [Google Chrome](http://www.google.com/chrome/). Mobile interfaces are not supported. The following experiments are part of this project. 
 
 Current version:
-* [Baseline version](http://orpheus.cs.ucl.ac.uk/sprks-master) ([code](https://github.com/mapto/sprks))
+* [Baseline version](http://orpheus.cs.ucl.ac.uk/sprks-master) ([code](https://github.com/mapto/sprks)) [known issues](https://github.com/mapto/sprks/issues)
 
 Student projects:
 * Incremental ([code](https://github.com/mapto/sprks/tree/FinalYearProject)) - student project about increase of complexity over time: number of characters, number of policies, visuals: reports table iconified
