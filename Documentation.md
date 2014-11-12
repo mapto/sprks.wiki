@@ -20,5 +20,5 @@ Project SPRKS is an exploratory simulation game featuring the real-life complexi
 ## User Guide
 * [Setup](wiki/Setup)
 * [In-game Scenario Background and Characters](wiki/Scenario-Background)
-* [Source repository branches](wiki/Branches)
+* [Source repository branches](Branches)
 * [Policy Usability Challenge](wiki/Policy-Usability-Challenge)
