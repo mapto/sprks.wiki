@@ -1,4 +1,4 @@
-Incidents are sample cases of occurring risks. (see the corresponding [data in the repository](https://github.com/mapto/sprks/tree/master/static/incidents)).
+Incidents are sample cases of occurring risks. (see the corresponding [summary in the repository](https://github.com/mapto/sprks/blob/master/docs/summarise-incidents.ipynb)).
 
 ## Incident data
 Here is a short explanation how incidents are defined.
